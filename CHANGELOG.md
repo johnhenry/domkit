@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Development only, nothing in the published files: `happy-dom` and
+  `@happy-dom/global-registrator` moved from 20 to 21, and `semver` in the
+  lockfile to 7.8.6, which clears `npm audit`.
+
 ### Fixed
 
 - `<swipe-input>` no longer swallows clicks on buttons, links, and other
