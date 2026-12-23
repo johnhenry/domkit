@@ -64,8 +64,23 @@ A built-in command (`show-modal`, …) still needs a `commandfor` target. If
 |---|---|---|---|
 | `commandfor` |  | `string` | The id of the element to send commands to. Without it, `--custom` commands bubble up from this element as `command` events, for an ancestor to handle. |
 | `index` |  | `number` | Which controller (0 is the first connected). Default: any. |
-| `up` |  | `string` | The command for the d-pad (or left stick) up. Likewise `down`, `left`, and `right`. |
-| `a` |  | `string` | The command for the bottom face button. Likewise `b` (right), `x` (left), `y` (top), `lb`, `rb`, `lt`, `rt`, `select`, `start`, `ls`, `rs`, and `home`. |
+| `up` |  | `string` | The command for the d-pad (or left stick) up. |
+| `down` |  | `string` | The command for the d-pad (or left stick) down. |
+| `left` |  | `string` | The command for the d-pad (or left stick) left. |
+| `right` |  | `string` | The command for the d-pad (or left stick) right. |
+| `a` |  | `string` | The command for the bottom face button. |
+| `b` |  | `string` | The command for the right face button. |
+| `x` |  | `string` | The command for the left face button. |
+| `y` |  | `string` | The command for the top face button. |
+| `lb` |  | `string` | The command for the left bumper. |
+| `rb` |  | `string` | The command for the right bumper. |
+| `lt` |  | `string` | The command for the left trigger. |
+| `rt` |  | `string` | The command for the right trigger. |
+| `select` |  | `string` | The command for the Select button. |
+| `start` |  | `string` | The command for the Start button. |
+| `ls` |  | `string` | The command for the left stick button (pressing the stick in). |
+| `rs` |  | `string` | The command for the right stick button (pressing the stick in). |
+| `home` |  | `string` | The command for the Home button. |
 | `disabled` | `disabled` | `boolean` | Button presses do nothing. |
 
 ### Properties

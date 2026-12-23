@@ -119,6 +119,16 @@ for (const file of files.filter((f) => /\.(md|mjs|html?)$/.test(f))) {
   }
 }
 
+// esm.sh ignores "exports" for stylesheets, so these 404 even though the
+// subpath is valid; unpkg resolves them.
+const ESM_CSS = /https:\/\/esm\.sh\/@johnhenry\/domkit[^"'`\s)]*\.css/g;
+for (const file of files.filter((f) => /\.(md|mjs|html?|css)$/.test(f))) {
+  if (file.endsWith("CHANGELOG.md")) continue;
+  for (const [url] of (await readFile(file, "utf8")).matchAll(ESM_CSS)) {
+    report(file, url, "404s on esm.sh: use https://unpkg.com/ for stylesheets");
+  }
+}
+
 // 4. Element README structure: every README with a generated API block
 // (i.e. every custom element) reads Usage first, then its guide sections,
 // then the API, and ends with Notes when it has them.

@@ -10,7 +10,7 @@ support. Panels are shown and hidden with the `hidden` attribute.
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/tabbed-ui/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/tabbed-ui/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/tabbed-ui/index.css" />
 
 <tabbed-ui>
   <div>
@@ -93,6 +93,14 @@ tabs are skipped, and a disabled `<tabbed-ui>` ignores commands.
 |---|---|
 | `next()` | Select the next enabled tab (wrapping), without an event. |
 | `previous()` | Select the previous enabled tab (wrapping), without an event. |
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `--next` | Select the next tab. Ignored while disabled, like the other commands. |
+| `--previous` | Select the previous tab. |
+| `--select` | Select the tab whose index is the invoking button's `value`. |
 
 ### Events
 

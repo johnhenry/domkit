@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- `<swipe-input>` no longer swallows clicks on buttons, links, and other
+  controls inside it: the pointer is captured only once the gesture passes
+  the threshold or leaves the element (#51).
+- `<drill-menu>`: setting or removing `sync-hash` after the element is
+  connected now takes effect.
+- `<attribute-cycler>`: changing `storage-key` loads the value stored
+  under the new key, if there is one.
+- `<gamepad-input>`: the manifest and editor data list all
+  17 button attributes, not only `up` and `a`.
+- Stylesheet CDN links point at unpkg; the `esm.sh` ones returned 404.
+- The generated reference has a Commands table per element, no longer
+  appends the command list to an event's description, and names the
+  `readOnly`, `maxLength`, and `minLength` properties.
+
 ## [0.1.1] - 2026-10-09
 
 ### Added

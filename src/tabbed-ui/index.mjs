@@ -28,6 +28,10 @@ const nextId = (prefix) => `${prefix}-${++uid}`;
  * @attr {boolean} manual - Arrow keys move focus only; Enter/Space selects (manual activation).
  * @attr {boolean} disabled - No tab can be selected by the user (or by commands), and the tabs leave the tab order. Panels stay as they are.
  *
+ * @command --next - Select the next tab. Ignored while disabled, like the other commands.
+ * @command --previous - Select the previous tab.
+ * @command --select - Select the tab whose index is the invoking button's `value`.
+ *
  * @fires change - The user selected a different tab (click, keyboard, or an invoker command). Not fired for script changes.
  *
  * @cssprop --domkit-tab-gap - Space between tabs (index.css).

@@ -3,7 +3,7 @@
    currentColor-based defaults. Load it, or set these properties yourself,
    to theme every domkit element at once:
 
-     <link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/theme.css" />
+     <link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/theme.css" />
 
    All colors follow the page's color-scheme via light-dark(). */
 :root {

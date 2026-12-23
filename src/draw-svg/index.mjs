@@ -34,12 +34,14 @@ const time = (text, fallback) => {
  * @attr {string} start - `visible`: wait to play until the drawing scrolls into view. Default: play on connect.
  * @attr {boolean} paused - Whether it's paused. Reflects; write it in markup to start paused (strokes hidden).
  *
+ * @command --play - Start or resume drawing.
+ * @command --pause - Pause where it is.
+ * @command --toggle - Play if paused, otherwise pause.
+ * @command --restart - Draw again from the start (and play, unless paused).
+ *
  * @fires play - It started or resumed.
  * @fires pause - It paused.
  * @fires ended - Every shape finished drawing (not for `iterations="infinite"`).
- *
- * Invoker commands: `--play`, `--pause`, `--toggle`, and `--restart`
- * (`<button commandfor="logo" command="--restart">`).
  */
 export default class DrawSvg extends HTMLElement {
   static observedAttributes = ["duration", "delay", "stagger", "easing", "iterations", "direction", "erase", "select", "paused"];

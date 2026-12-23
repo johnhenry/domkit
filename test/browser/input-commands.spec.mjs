@@ -38,6 +38,34 @@ test.describe("swipe-input", () => {
     expect(await page.evaluate(() => window.commands)).toEqual([["--down", "swipe-input"]]);
   });
 
+  test("clicks on controls inside still reach them; a swipe starting on one still counts", async ({ page }) => {
+    await mount(page, `${TARGET}<swipe-input id="s" commandfor="t" right="--right" style="width: 300px; height: 300px"><button id="b" style="width: 100px; height: 50px">hi</button> <a id="a" href="#x" draggable="false">link</a> <div id="d" style="width: 100px; height: 50px">plain</div></swipe-input>`, MODULES);
+    await recordCommands(page);
+    await page.evaluate(() => {
+      window.clicks = [];
+      for (const id of ["b", "a", "d"]) document.getElementById(id).addEventListener("click", () => window.clicks.push(id));
+    });
+    for (const id of ["b", "a", "d"]) await page.click(`#${id}`);
+    expect(await page.evaluate(() => [window.clicks, location.hash, window.commands])).toEqual([["b", "a", "d"], "#x", []]);
+    const box = await page.locator("#b").boundingBox();
+    await page.mouse.move(box.x + 10, box.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 200, box.y + 10, { steps: 8 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => [window.clicks, window.commands])).toEqual([["b", "a", "d"], [["--right", "swipe-input"]]]);
+  });
+
+  test("a swipe that leaves a small area before reaching the threshold still counts", async ({ page }) => {
+    await mount(page, `${TARGET}<swipe-input id="s" commandfor="t" down="--down" style="width: 100px; height: 100px"></swipe-input>`, MODULES);
+    await recordCommands(page);
+    const box = await page.locator("#s").boundingBox();
+    await page.mouse.move(box.x + 50, box.y + 90);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 50, box.y + 300, { steps: 5 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => window.commands)).toEqual([["--down", "swipe-input"]]);
+  });
+
   test("swipe fires first and can be canceled; disabled and pointers filter", async ({ page }) => {
     await mount(page, AREA, MODULES);
     await recordCommands(page);

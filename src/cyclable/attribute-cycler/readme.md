@@ -86,6 +86,15 @@ with no script:
 | `previous()` | Move to the previous value (wrapping), without an event. |
 | `reset()` | Forget the stored value and go back to the default (the `value` attribute as first written, or the first value), without an event. |
 
+### Commands
+
+| Command | Description |
+|---|---|
+| `--next` | Go to the next value (wrapping). Ignored while disabled, like the other commands. |
+| `--previous` | Go to the previous value (wrapping). |
+| `--set` | Choose the invoking button's `value`, if it is one of `values`. |
+| `--reset` | Forget the stored value and go back to the default. |
+
 ### Events
 
 | Event | Description |

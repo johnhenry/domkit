@@ -22,7 +22,7 @@ your CSS.
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/stylable-select/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/stylable-select/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/stylable-select/index.css" />
 
 <form>
   <label for="fruit">Fruit</label>

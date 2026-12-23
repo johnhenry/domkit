@@ -15,7 +15,7 @@ a `<datalist>` you can style:
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/infinite-combo-box/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/infinite-combo-box/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/infinite-combo-box/index.css" />
 
 <label for="city">City</label>
 <infinite-combo-box id="city" name="city" placeholder="Start typing…">

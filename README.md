@@ -40,7 +40,9 @@ import liveQuerySelector from "@johnhenry/domkit/live-query-selector";
 ```
 
 Or skip installing: every path above also works as
-`https://esm.sh/@johnhenry/domkit/<path>`.
+`https://esm.sh/@johnhenry/domkit/<path>`. For stylesheets use
+`https://unpkg.com/@johnhenry/domkit/<path>.css`: esm.sh doesn't serve them
+by those paths.
 
 ## Find what you need
 
@@ -169,7 +171,7 @@ disabled opacity). Load `theme.css` for ready-made, `light-dark()`-aware
 values, or set the tokens yourself to theme every element at once:
 
 ```html
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/theme.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/theme.css" />
 <style>
   :root { --domkit-accent: rebeccapurple; --domkit-radius: 0; }
 </style>
