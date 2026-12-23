@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Development only, nothing in the published files: `happy-dom` and
+  `@happy-dom/global-registrator` moved from 20 to 21, and `semver` in the
+  lockfile to 7.8.6, which clears `npm audit`.
+
 ## [0.1.1] - 2026-10-09
 
 ### Added
