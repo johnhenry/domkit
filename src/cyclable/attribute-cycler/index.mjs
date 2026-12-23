@@ -28,6 +28,11 @@ import { applyValue, clearValue } from "../apply-value.mjs";
  * @attr {boolean} disabled - Its buttons are disabled, and invoker commands are ignored.
  * @attr {string} value - The current value. Reflects; set it to choose the initial value when nothing is stored.
  *
+ * @command --next - Go to the next value (wrapping). Ignored while disabled, like the other commands.
+ * @command --previous - Go to the previous value (wrapping).
+ * @command --set - Choose the invoking button's `value`, if it is one of `values`.
+ * @command --reset - Forget the stored value and go back to the default.
+ *
  * @fires change - The user changed the value with a button or command.
  */
 export default class AttributeCycler extends HTMLElement {
@@ -91,7 +96,9 @@ export default class AttributeCycler extends HTMLElement {
       if (name === "attribute") {
         for (const element of this.targets) clearValue(element, previous ?? "class", this.values);
       }
-      this.#set(this.values.includes(this.#value) ? this.#value : this.#initial(), { persist: false });
+      // A new storage-key loads what's stored under it.
+      const keep = name !== "storage-key" && this.values.includes(this.#value);
+      this.#set(keep ? this.#value : this.#initial(), { persist: false });
     }
   }
 

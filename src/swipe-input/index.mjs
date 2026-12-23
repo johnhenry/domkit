@@ -38,6 +38,8 @@ export default class SwipeInput extends HTMLElement {
     style.append(":host(:not([hidden])) { display: block; touch-action: none; user-select: none; }");
     shadow.append(style, document.createElement("slot"));
     this.addEventListener("pointerdown", (event) => this.#down(event));
+    this.addEventListener("pointermove", (event) => this.#move(event));
+    this.addEventListener("pointerleave", (event) => this.#capture(event.pointerId));
     this.addEventListener("pointerup", (event) => this.#up(event));
     this.addEventListener("pointercancel", () => (this.#start = null));
   }
@@ -70,9 +72,27 @@ export default class SwipeInput extends HTMLElement {
   #down(event) {
     if (this.disabled || !event.isPrimary || !this.#accepts(event)) return;
     this.#start = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    // Keep receiving this pointer's events even if the swipe ends outside.
+  }
+
+  #threshold() {
+    return Number(this.getAttribute("threshold")) || 30;
+  }
+
+  // Capture only once it's a gesture, not at pointerdown: a captured
+  // pointer's click goes to the capturing element, so controls inside
+  // would never be clicked.
+  #move(event) {
+    const start = this.#start;
+    if (!start || start.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) >= this.#threshold()) this.#capture(start.id);
+  }
+
+  // Keep receiving this pointer's events even if the swipe ends outside
+  // (also called when it leaves before reaching the threshold).
+  #capture(pointerId) {
+    if (this.#start?.id !== pointerId || this.hasPointerCapture(pointerId)) return;
     try {
-      this.setPointerCapture(event.pointerId);
+      this.setPointerCapture(pointerId);
     } catch {
       // the pointer is already gone
     }
@@ -85,8 +105,7 @@ export default class SwipeInput extends HTMLElement {
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     const distance = Math.hypot(dx, dy);
-    const threshold = Number(this.getAttribute("threshold")) || 30;
-    if (distance < threshold) return;
+    if (distance < this.#threshold()) return;
     const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
     const swipe = new CustomEvent("swipe", { bubbles: true, cancelable: true, detail: { direction, distance } });
     if (!this.dispatchEvent(swipe)) return;

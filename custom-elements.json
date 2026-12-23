@@ -1794,7 +1794,7 @@
               "type": {
                 "text": "Event"
               },
-              "description": "Every shape finished drawing (not for `iterations=\"infinite\"`). Invoker commands: `--play`, `--pause`, `--toggle`, and `--restart` (`<button commandfor=\"logo\" command=\"--restart\">`)."
+              "description": "Every shape finished drawing (not for `iterations=\"infinite\"`)."
             }
           ],
           "attributes": [
@@ -2083,6 +2083,11 @@
             },
             {
               "kind": "method",
+              "name": "#applySyncHash",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "#syncFromHash",
               "privacy": "private"
             },
@@ -2229,11 +2234,11 @@
               "description": "Items can't be activated, leave the tab order, and are marked aria-disabled. `push()`/`pop()` still work from script."
             },
             {
+              "name": "sync-hash",
               "type": {
                 "text": "boolean"
               },
-              "description": "Mirror the current screen in `location.hash`, so links and the browser's Back button work.",
-              "name": "sync-hash"
+              "description": "Mirror the current screen in `location.hash`, so links and the browser's Back button work."
             }
           ],
           "superclass": {
@@ -2393,7 +2398,7 @@
               "type": {
                 "text": "Event"
               },
-              "description": "The timer paused. Invoker commands: `--play`, `--pause`, and `--toggle` (`<button commandfor=\"clock\" command=\"--toggle\">`)."
+              "description": "The timer paused."
             },
             {
               "name": "tick",
@@ -2554,15 +2559,120 @@
               "type": {
                 "text": "string"
               },
-              "description": "The command for the d-pad (or left stick) up. Likewise `down`, `left`, and `right`.",
+              "description": "The command for the d-pad (or left stick) up.",
               "name": "up"
             },
             {
               "type": {
                 "text": "string"
               },
-              "description": "The command for the bottom face button. Likewise `b` (right), `x` (left), `y` (top), `lb`, `rb`, `lt`, `rt`, `select`, `start`, `ls`, `rs`, and `home`.",
+              "description": "The command for the d-pad (or left stick) down.",
+              "name": "down"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the d-pad (or left stick) left.",
+              "name": "left"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the d-pad (or left stick) right.",
+              "name": "right"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the bottom face button.",
               "name": "a"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the right face button.",
+              "name": "b"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the left face button.",
+              "name": "x"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the top face button.",
+              "name": "y"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the left bumper.",
+              "name": "lb"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the right bumper.",
+              "name": "rb"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the left trigger.",
+              "name": "lt"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the right trigger.",
+              "name": "rt"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the Select button.",
+              "name": "select"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the Start button.",
+              "name": "start"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the left stick button (pressing the stick in).",
+              "name": "ls"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the right stick button (pressing the stick in).",
+              "name": "rs"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "The command for the Home button.",
+              "name": "home"
             },
             {
               "type": {
@@ -5122,6 +5232,31 @@
               "parameters": [
                 {
                   "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#threshold",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#move",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#capture",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "pointerId"
                 }
               ]
             },

@@ -18,7 +18,7 @@ enough for a page with hundreds of small editors (see
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/code-editor/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/code-editor/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/code-editor/index.css" />
 
 <form>
   <label for="code">Script</label>
@@ -161,14 +161,14 @@ highlights.
 | `language` | `language` | `string` | `js`, `css`, or `html` (plus aliases like `javascript`, `ts`, `json`, `xml`), as for code-color. Default: a `language-*` class on a `<code>` in the initial markup, else `html`. |
 | `placeholder` | `placeholder` | `string` | Text shown while the value is empty. |
 | `disabled` | `disabled` | `boolean` | Blocks interaction and form submission. Also inherited from a disabled fieldset. |
-| `readonly` |  | `boolean` | The value can be selected and copied but not edited. Tab then moves focus as usual. |
+| `readonly` | `readOnly` | `boolean` | The value can be selected and copied but not edited. Tab then moves focus as usual. |
 | `required` | `required` | `boolean` | The form is invalid while the value is empty. |
 | `tab-size` | `tabSize` | `number` | Spaces per indent level, for Tab/Shift+Tab, auto-indent, and how tab characters display. Default 2. |
 | `rows` | `rows` | `number` | Minimum height in lines, default 2 like a textarea (sets `--domkit-code-editor-rows`). The editor grows with its content; cap it with CSS `max-height`. |
 | `wrap` | `wrap` | `string` | Long lines wrap by default, like a textarea (`soft`, `hard`, empty or absent); `off` scrolls them horizontally. |
 | `name` | `name` | `string` | Name submitted with the form. |
-| `maxlength` |  | `number` | Maximum length; typing stops there, and a longer value the user typed is `tooLong`, like a textarea. |
-| `minlength` |  | `number` | Minimum length; a shorter, non-empty value the user typed is `tooShort`, like a textarea. |
+| `maxlength` | `maxLength` | `number` | Maximum length; typing stops there, and a longer value the user typed is `tooLong`, like a textarea. |
+| `minlength` | `minLength` | `number` | Minimum length; a shorter, non-empty value the user typed is `tooShort`, like a textarea. |
 | `spellcheck` |  | `string` | Off by default (code isn't prose); `spellcheck="true"` turns the browser's checking back on. |
 | `autocapitalize` |  | `string` | Off by default for code; any value is passed to the textarea. |
 | `autocorrect` |  | `string` | Off by default for code; any value is passed to the textarea. |

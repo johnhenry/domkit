@@ -3,6 +3,7 @@
 // unnoticed because nothing exercised them (see CHANGELOG 0.0.9).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { render, tick } from "./dom.mjs";
 
 const GLOBALS = {
@@ -126,4 +127,74 @@ test("attribute-cycler applies its first value and cycles on a button click (ful
   assert.ok(document.documentElement.classList.contains("dark"));
   assert.equal(localStorage.getItem("t"), "dark");
   assert.equal(document.querySelector("attribute-cycler").getAttribute("value"), "dark");
+});
+
+test("drill-menu starts following location.hash when sync-hash is set after connect, and stops when removed", async () => {
+  location.hash = "";
+  render(`<drill-menu>
+    <button data-key="a">A<template><p>A screen</p></template></button>
+    <button data-key="b">B<template><p>B screen</p></template></button>
+  </drill-menu>`);
+  const menu = document.querySelector("drill-menu");
+  menu.syncHash = true;
+  location.hash = "#a";
+  await tick(10);
+  assert.equal(menu.screen, "a");
+
+  menu.syncHash = false;
+  location.hash = "#b";
+  await tick(10);
+  assert.equal(menu.screen, "a", "no longer follows the hash");
+
+  menu.syncHash = true; // the hash names a screen: show it
+  assert.equal(menu.screen, "b");
+
+  menu.syncHash = false;
+  location.hash = "";
+  menu.screen = "a";
+  menu.syncHash = true; // a screen is open and the hash is empty: write it
+  await tick(10);
+  assert.equal(menu.screen, "a");
+  assert.equal(location.hash, "#a");
+  location.hash = "";
+  await tick(10);
+  assert.equal(menu.screen, null);
+});
+
+test("attribute-cycler loads the stored value when storage-key changes", () => {
+  localStorage.clear();
+  localStorage.setItem("k2", "b");
+  render(`<attribute-cycler target="#none" storage-key="k1" values="a,b,c"></attribute-cycler>`);
+  const cycler = document.querySelector("attribute-cycler");
+  assert.equal(cycler.value, "a");
+  cycler.setAttribute("storage-key", "k2");
+  assert.equal(cycler.value, "b");
+  cycler.storageKey = "empty"; // nothing stored under it: keep the current value
+  assert.equal(cycler.value, "b");
+  assert.equal(localStorage.getItem("empty"), null);
+});
+
+test("generated metadata lists every gamepad button, every command, and readOnly's property", async () => {
+  const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+  const { BUTTONS } = await import("../src/gamepad-input/index.mjs");
+  const manifest = JSON.parse(await read("custom-elements.json"));
+  const gamepad = manifest.modules.find((m) => m.path === "src/gamepad-input/index.mjs").declarations.find((d) => d.customElement);
+  const names = gamepad.attributes.map((a) => a.name);
+  for (const button of BUTTONS) assert.ok(names.includes(button), `gamepad-input attribute ${button}`);
+
+  const reference = await read("docs/reference.md");
+  const section = (tag) => reference.split("\n## ").find((text) => text.startsWith(`\`<${tag}>\``));
+  const commands = {
+    "attribute-cycler": ["--next", "--previous", "--set", "--reset"],
+    "draw-svg": ["--play", "--pause", "--toggle", "--restart"],
+    "drill-menu": ["--back", "--push"],
+    "frame-timer": ["--play", "--pause", "--toggle"],
+    "tabbed-ui": ["--next", "--previous", "--select"],
+  };
+  for (const [tag, list] of Object.entries(commands)) {
+    assert.match(section(tag), /\*\*Commands\*\*/);
+    for (const command of list) assert.ok(section(tag).includes(`| \`${command}\` |`), `${tag} ${command}`);
+  }
+  assert.ok(!/^\| `(ended|pause)` \|.*Invoker commands/m.test(reference), "commands don't leak into event descriptions");
+  assert.match(section("code-editor"), /\| `readonly` \| `readOnly` \|/);
 });

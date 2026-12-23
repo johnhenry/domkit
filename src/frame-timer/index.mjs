@@ -13,12 +13,13 @@
  * @attr {number} fps - Ticks per second. Default 60. Any positive number up to the display's refresh rate.
  * @attr {boolean} paused - Whether the timer is paused. Reflects; write it in markup to start paused.
  *
+ * @command --play - Start or resume ticking.
+ * @command --pause - Pause.
+ * @command --toggle - Play if paused, otherwise pause.
+ *
  * @fires tick - Once per period while playing. Read `ticks` for the count.
  * @fires play - The timer started (or resumed).
  * @fires pause - The timer paused.
- *
- * Invoker commands: `--play`, `--pause`, and `--toggle`
- * (`<button commandfor="clock" command="--toggle">`).
  */
 export default class FrameTimer extends HTMLElement {
   static observedAttributes = ["paused", "fps"];

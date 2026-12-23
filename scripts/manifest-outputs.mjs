@@ -136,6 +136,17 @@ const table = (head, rows) =>
 const ident = (name) => /^[A-Za-z_$][\w$]*$/.test(name);
 const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
+// Invoker commands: the custom elements manifest has no field for them, so
+// they're read from `@command --name - description` lines in the source.
+const commandsOf = async (path) =>
+  [...(await readFile(join(ROOT, path), "utf8")).matchAll(/^ \* @command (--[\w-]+) - (.+)$/gm)].map(([, name, text]) => [code(name), cell(text)]);
+for (const element of elements) element.declaration.commands = await commandsOf(element.path);
+
+// The property that mirrors an attribute. Matched ignoring hyphens and case,
+// since native names aren't regular (`readonly` <-> `readOnly`).
+const propertyFor = (attribute, properties) =>
+  properties.find((m) => kebab(m.name) === attribute) ?? properties.find((m) => m.name.toLowerCase() === attribute.replace(/-/g, ""));
+
 // The tables for one element, each under `heading(title)`.
 function apiTables(d, heading) {
   const members = (d.members ?? []).filter(
@@ -143,11 +154,13 @@ function apiTables(d, heading) {
   );
   const properties = members.filter((m) => m.kind === "field");
   const methods = members.filter((m) => m.kind === "method");
-  const mirrored = new Set(properties.map((m) => kebab(m.name)));
   // A property with no description of its own that mirrors an attribute.
   const describe = (m) =>
     cell(m.description) ||
-    (d.attributes?.some((a) => a.name === kebab(m.name)) ? `Mirrors the \`${kebab(m.name)}\` attribute.` : "");
+    d.attributes
+      ?.filter((a) => propertyFor(a.name, properties) === m)
+      .map((a) => `Mirrors the \`${a.name}\` attribute.`)[0] ||
+    "";
   return [
     d.attributes?.length
       ? heading("Attributes") +
@@ -155,7 +168,7 @@ function apiTables(d, heading) {
           ["Attribute", "Property", "Type", "Description"],
           d.attributes.map((a) => [
             code(a.name),
-            mirrored.has(a.name) ? code(a.name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())) : "",
+            code(propertyFor(a.name, properties)?.name),
             code(a.type?.text),
             cell(a.description),
           ]),
@@ -174,6 +187,7 @@ function apiTables(d, heading) {
           return [code(`${m.name}(${params.join(", ")})`), cell(m.description)];
         }))
       : "",
+    d.commands.length ? heading("Commands") + table(["Command", "Description"], d.commands) : "",
     d.events?.length ? heading("Events") + table(["Event", "Description"], d.events.map((e) => [code(e.name), cell(e.description)])) : "",
     d.cssProperties?.length
       ? heading("CSS custom properties") + table(["Property", "Description"], d.cssProperties.map((c) => [code(c.name), cell(c.description)]))
