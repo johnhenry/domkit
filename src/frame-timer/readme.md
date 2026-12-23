@@ -60,12 +60,20 @@ with no script: `--play`, `--pause`, and `--toggle`.
 | `play()` | Start or resume ticking. |
 | `pause()` | Stop ticking (the count is kept). |
 
+### Commands
+
+| Command | Description |
+|---|---|
+| `--play` | Start or resume ticking. |
+| `--pause` | Pause. |
+| `--toggle` | Play if paused, otherwise pause. |
+
 ### Events
 
 | Event | Description |
 |---|---|
 | `play` | The timer started (or resumed). |
-| `pause` | The timer paused. Invoker commands: `--play`, `--pause`, and `--toggle` (`<button commandfor="clock" command="--toggle">`). |
+| `pause` | The timer paused. |
 | `tick` | Once per period while playing. Read `ticks` for the count. |
 
 <!-- api:end -->

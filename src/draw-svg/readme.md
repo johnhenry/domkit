@@ -84,13 +84,22 @@ it with no script, using invoker commands: `--play`, `--pause`,
 | `pause()` | Pause where it is. |
 | `restart()` | Draw again from the start (and play, unless paused). |
 
+### Commands
+
+| Command | Description |
+|---|---|
+| `--play` | Start or resume drawing. |
+| `--pause` | Pause where it is. |
+| `--toggle` | Play if paused, otherwise pause. |
+| `--restart` | Draw again from the start (and play, unless paused). |
+
 ### Events
 
 | Event | Description |
 |---|---|
 | `play` | It started or resumed. |
 | `pause` | It paused. |
-| `ended` | Every shape finished drawing (not for `iterations="infinite"`). Invoker commands: `--play`, `--pause`, `--toggle`, and `--restart` (`<button commandfor="logo" command="--restart">`). |
+| `ended` | Every shape finished drawing (not for `iterations="infinite"`). |
 
 <!-- api:end -->
 

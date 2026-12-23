@@ -12,7 +12,7 @@ re-highlights as the text changes.
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/code-color/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/code-color/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/code-color/index.css" />
 
 <code-color>
   <pre><code class="language-js">const greet = (name) => `Hello, ${name}`; // say hi</code></pre>

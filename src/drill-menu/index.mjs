@@ -26,11 +26,14 @@ const FOCUSABLE =
  * @attr {boolean} disabled - Items can't be activated, leave the tab order, and are marked aria-disabled. `push()`/`pop()` still work from script.
  * @attr {boolean} sync-hash - Mirror the current screen in `location.hash`, so links and the browser's Back button work.
  *
+ * @command --back - Return to the list, like `pop()`. Ignored while disabled.
+ * @command --push - Show the screen whose key is the invoking button's `value`. Ignored while disabled.
+ *
  * @fires push - A screen was shown. `event.detail` is `{ key, item }`.
  * @fires pop - The menu returned to the list. `event.detail` is `{ key, item }` for the screen that closed.
  */
 export default class DrillMenu extends HTMLElement {
-  static observedAttributes = ["screen", "disabled"];
+  static observedAttributes = ["screen", "disabled", "sync-hash"];
 
   #screenElement = null;
   #disabledItems = new WeakSet(); // items this element marked aria-disabled
@@ -99,6 +102,11 @@ export default class DrillMenu extends HTMLElement {
   attributeChangedCallback(name, previous, current) {
     if (name === "disabled") {
       if (this.#screenElement) this.#rove(this.items.find((item) => item.tabIndex === 0) ?? this.items[0]);
+      return;
+    }
+    if (name === "sync-hash") {
+      // Before the first connect, connectedCallback reads the attribute.
+      if (this.isConnected && this.#screenElement && (previous === null) !== (current === null)) this.#applySyncHash();
       return;
     }
     if (this.#reflecting || !this.#screenElement) return;
@@ -240,6 +248,25 @@ export default class DrillMenu extends HTMLElement {
       item.focus();
     }
     this.dispatchEvent(new CustomEvent("pop", { bubbles: true, detail: { key: this.#keyOf(item), item } }));
+  }
+
+  // sync-hash set or removed while connected.
+  #applySyncHash() {
+    this.#fromHashHistory = false;
+    if (!this.syncHash) {
+      window.removeEventListener("hashchange", this.#onHashChange);
+      return;
+    }
+    window.addEventListener("hashchange", this.#onHashChange);
+    const key = decodeURIComponent(location.hash.slice(1));
+    const item = key ? this.#itemFor(key) : null;
+    if (item && this.#hasScreen(item)) {
+      this.push(key, { focus: false });
+    } else if (this.#current) {
+      // The hash names no screen but one is open: mirror it.
+      location.hash = this.#keyOf(this.#current);
+      this.#fromHashHistory = true;
+    }
   }
 
   #syncFromHash() {

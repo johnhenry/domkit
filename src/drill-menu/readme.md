@@ -10,7 +10,7 @@ ordinary CSS styles it.
 
 ```html
 <script type="module" src="https://esm.sh/@johnhenry/domkit/drill-menu/global.mjs"></script>
-<link rel="stylesheet" href="https://esm.sh/@johnhenry/domkit/drill-menu/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@johnhenry/domkit/drill-menu/index.css" />
 
 <drill-menu sync-hash>
   <button data-key="profile">
@@ -86,6 +86,13 @@ ordinary CSS styles it.
 |---|---|
 | `push(key, options)` | Show the screen of the item with this key (its `data-key`, or its position). Items without a template are leaves and can't be pushed. |
 | `pop(options)` | Return to the list, restoring focus to the item that opened the screen. |
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `--back` | Return to the list, like `pop()`. Ignored while disabled. |
+| `--push` | Show the screen whose key is the invoking button's `value`. Ignored while disabled. |
 
 ### Events
 

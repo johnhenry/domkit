@@ -322,11 +322,71 @@
         },
         {
           "name": "up",
-          "description": "The command for the d-pad (or left stick) up. Likewise `down`, `left`, and `right`."
+          "description": "The command for the d-pad (or left stick) up."
+        },
+        {
+          "name": "down",
+          "description": "The command for the d-pad (or left stick) down."
+        },
+        {
+          "name": "left",
+          "description": "The command for the d-pad (or left stick) left."
+        },
+        {
+          "name": "right",
+          "description": "The command for the d-pad (or left stick) right."
         },
         {
           "name": "a",
-          "description": "The command for the bottom face button. Likewise `b` (right), `x` (left), `y` (top), `lb`, `rb`, `lt`, `rt`, `select`, `start`, `ls`, `rs`, and `home`."
+          "description": "The command for the bottom face button."
+        },
+        {
+          "name": "b",
+          "description": "The command for the right face button."
+        },
+        {
+          "name": "x",
+          "description": "The command for the left face button."
+        },
+        {
+          "name": "y",
+          "description": "The command for the top face button."
+        },
+        {
+          "name": "lb",
+          "description": "The command for the left bumper."
+        },
+        {
+          "name": "rb",
+          "description": "The command for the right bumper."
+        },
+        {
+          "name": "lt",
+          "description": "The command for the left trigger."
+        },
+        {
+          "name": "rt",
+          "description": "The command for the right trigger."
+        },
+        {
+          "name": "select",
+          "description": "The command for the Select button."
+        },
+        {
+          "name": "start",
+          "description": "The command for the Start button."
+        },
+        {
+          "name": "ls",
+          "description": "The command for the left stick button (pressing the stick in)."
+        },
+        {
+          "name": "rs",
+          "description": "The command for the right stick button (pressing the stick in)."
+        },
+        {
+          "name": "home",
+          "description": "The command for the Home button."
         },
         {
           "name": "disabled",
