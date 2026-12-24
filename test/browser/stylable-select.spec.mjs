@@ -109,6 +109,80 @@ test("value and selectedIndex setters behave like a native select's", async ({ p
   expect(results).toEqual([["Elderberry", 4], ["", -1], ["cherry", 3], ["", -1]]);
 });
 
+test("values reads and sets the whole selection, for <option> and role=option", async ({ page }) => {
+  await mount(page, FRUIT.replace('name="fruit"', 'name="fruit" multiple required'), MODULES);
+  const events = await recordEvents(page, ["input", "change"]);
+  const set = (values) =>
+    page.evaluate((values) => {
+      const s = document.getElementById("s");
+      s.values = values;
+      return {
+        values: s.values,
+        value: s.value,
+        selectedIndex: s.selectedIndex,
+        aria: s.options.map((o) => o.getAttribute("aria-selected") === "true"),
+        checked: [...s.querySelectorAll("option:checked")].map((o) => o.textContent),
+        form: new FormData(document.getElementById("f")).getAll("fruit"),
+        valid: s.checkValidity(),
+      };
+    }, values);
+
+  expect(await page.evaluate(() => document.getElementById("s").values)).toEqual(["banana"]);
+  // Listed out of order, with a value no option has.
+  expect(await set(["Elderberry", "nope", "cherry", "apple"])).toEqual({
+    values: ["apple", "cherry", "Elderberry"],
+    value: "apple",
+    selectedIndex: 0,
+    aria: [true, false, false, true, true],
+    checked: ["Apple", "Elderberry"],
+    form: ["apple", "cherry", "Elderberry"],
+    valid: true,
+  });
+  expect(await set(["cherry"])).toMatchObject({ values: ["cherry"], checked: [], form: ["cherry"], valid: true });
+  expect(await set([])).toMatchObject({ values: [], value: "", selectedIndex: -1, form: [], valid: false });
+  expect(await events.take(), "script changes fire nothing").toEqual([]);
+
+  await page.evaluate(() => document.getElementById("f").reset());
+  expect(await page.evaluate(() => document.getElementById("s").values)).toEqual(["banana"]);
+});
+
+test("values takes any iterable, converts to strings, and selects every option with a listed value", async ({ page }) => {
+  await mount(
+    page,
+    `<stylable-select id="s" multiple><option>1</option><option>2</option><option value="1">one</option></stylable-select>`,
+    MODULES,
+  );
+  const results = await page.evaluate(() => {
+    const s = document.getElementById("s");
+    const indexes = () => s.options.flatMap((o, i) => (o.selected ? [i] : []));
+    const out = [];
+    s.values = new Set([1]);
+    out.push([s.values, indexes()]);
+    s.values = (function* () { yield "2"; })();
+    out.push([s.values, indexes()]);
+    return out;
+  });
+  expect(results).toEqual([[["1", "1"], [0, 2]], [["2"], [1]]]);
+});
+
+test("without multiple, values selects at most one option, the one value would pick", async ({ page }) => {
+  await mount(page, FRUIT, MODULES);
+  const results = await page.evaluate(() => {
+    const s = document.getElementById("s");
+    const out = [s.values];
+    s.values = ["cherry", "apple"];
+    out.push(s.values);
+    s.values = ["nope"];
+    out.push(s.values);
+    // Two options with the same value: the first, as with `value`.
+    s.insertAdjacentHTML("beforeend", '<option value="apple">Another apple</option>');
+    s.values = ["apple"];
+    out.push([s.selectedIndex, s.selectedOptions.length]);
+    return out;
+  });
+  expect(results).toEqual([["banana"], ["apple"], [], [0, 1]]);
+});
+
 test("disabled options and groups can't be chosen", async ({ page }) => {
   await mount(page, FRUIT, MODULES);
   await page.getByRole("option", { name: "Durian" }).click({ force: true });

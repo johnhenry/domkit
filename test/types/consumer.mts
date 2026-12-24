@@ -24,10 +24,14 @@ const select = document.querySelector("stylable-select")!;
 const chosen: string = select.value;
 select.selectedIndex = -1;
 const many: Element[] = select.selectedOptions;
+const picked: string[] = select.values;
+select.values = ["a", "b"];
+// @ts-expect-error -- values is a list, not one string
+select.values = "a";
 const ok: boolean = select.checkValidity();
 const owner: HTMLFormElement | null = select.form;
 select.setCustomValidity("");
-void chosen, many, ok, owner;
+void chosen, many, picked, ok, owner;
 
 // infinite-combo-box: value contract + a typed search function.
 import "@johnhenry/domkit/infinite-combo-box/global.mjs";

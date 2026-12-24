@@ -4676,6 +4676,14 @@
             },
             {
               "kind": "field",
+              "name": "values",
+              "description": "Values of the selected options, in document order. Setting it selects\nthe options whose value is listed and deselects the rest (without\n`multiple`, only the first match is selected). Values no option has are\nignored.",
+              "type": {
+                "text": "string[]"
+              }
+            },
+            {
+              "kind": "field",
               "name": "length",
               "description": "Number of options.",
               "type": {
