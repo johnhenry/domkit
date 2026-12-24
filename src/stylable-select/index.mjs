@@ -153,6 +153,25 @@ export default class StylableSelect extends HTMLElement {
   }
 
   /**
+   * Values of the selected options, in document order. Setting it selects
+   * the options whose value is listed and deselects the rest (without
+   * `multiple`, only the first match is selected). Values no option has are
+   * ignored.
+   * @type {string[]}
+   */
+  get values() {
+    return this.selectedOptions.map((option) => this.#valueOf(option));
+  }
+  set values(values) {
+    const wanted = new Set(Array.from(values, String));
+    const options = this.options;
+    const matches = options.filter((option) => wanted.has(this.#valueOf(option)));
+    const selected = new Set(this.multiple ? matches : matches.slice(0, 1));
+    for (const option of options) this.#mark(option, selected.has(option));
+    this.#refresh();
+  }
+
+  /**
    * Number of options.
    * @type {number}
    * @readonly

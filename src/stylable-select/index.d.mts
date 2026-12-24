@@ -16,6 +16,11 @@ export default class StylableSelect extends HTMLElement {
   /** Value of the first selected option, or "". Setting it selects the first
    * option with that value (or nothing, if none matches). */
   value: string;
+  /** Values of the selected options, in document order. Setting it selects
+   * the options whose value is listed and deselects the rest (without
+   * `multiple`, only the first match is selected). Values no option has are
+   * ignored. */
+  values: string[];
   /** Number of options. */
   readonly length: number;
   /** "select-one" or "select-multiple", like a native select. */

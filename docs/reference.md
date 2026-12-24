@@ -581,6 +581,7 @@ A fully stylable listbox that works like a native select. [Guide](../src/stylabl
 | `selectedOption` (read-only) | `Element \| null` | The first selected option, or null (like infinite-combo-box's). |
 | `selectedIndex` | `number` | Index of the first selected option, or -1. Setting it selects only that option. Script changes don't fire events. |
 | `value` | `string` | Value of the first selected option, or "". Setting it selects the first option with that value (or nothing, if none matches). |
+| `values` | `string[]` | Values of the selected options, in document order. Setting it selects the options whose value is listed and deselects the rest (without `multiple`, only the first match is selected). Values no option has are ignored. |
 | `length` (read-only) | `number` | Number of options. |
 | `type` (read-only) | `string` | "select-one" or "select-multiple", like a native select. |
 | `name` | `string` | Mirrors the `name` attribute. |

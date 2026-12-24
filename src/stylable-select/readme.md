@@ -46,6 +46,15 @@ depth, typically in `<optgroup>`s. An option's value is its `value`
 `role="option"` element. Mark default selections with `selected` on an
 `<option>`, or `aria-selected="true"` on a `role="option"` element.
 
+**Several selections at once:** with `multiple`, read or set the whole
+selection through `values` (setting takes any iterable):
+
+```js
+const toppings = document.querySelector("stylable-select[multiple]");
+toppings.values = ["cheese", "olives"]; // selects these, deselects the rest
+toppings.values; // ["cheese", "olives"], in document order
+```
+
 ## Moving to a native select
 
 `test/browser/native-parity.spec.mjs` runs the same `<option>`s through
@@ -99,6 +108,7 @@ focus without selecting, where a classic listbox and WebKit's select).
 | `selectedOption` (read-only) | `Element \| null` | The first selected option, or null (like infinite-combo-box's). |
 | `selectedIndex` | `number` | Index of the first selected option, or -1. Setting it selects only that option. Script changes don't fire events. |
 | `value` | `string` | Value of the first selected option, or "". Setting it selects the first option with that value (or nothing, if none matches). |
+| `values` | `string[]` | Values of the selected options, in document order. Setting it selects the options whose value is listed and deselects the rest (without `multiple`, only the first match is selected). Values no option has are ignored. |
 | `length` (read-only) | `number` | Number of options. |
 | `type` (read-only) | `string` | "select-one" or "select-multiple", like a native select. |
 | `name` | `string` | Mirrors the `name` attribute. |
@@ -178,4 +188,5 @@ domkit's shared tokens (`--domkit-highlight` for the selected background,
 - Its sibling [infinite-combo-box](../infinite-combo-box/readme.md) uses the same option
   markup, value rules, styling hooks, and events, for when the list should
   be searchable.
-- As with a native select, setting `value` to a value no option has selects nothing, and script changes never fire events.
+- As with a native select, setting `value` to a value no option has selects nothing, and script changes (`value`, `values`, `selectedIndex`) never fire events.
+- A native `<select>` has no `values`. After switching to one, use `selectedOptions` to read the selection and `option.selected` to set it.

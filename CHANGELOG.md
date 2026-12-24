@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `<stylable-select>`: a `values` property that reads and sets the whole
+  selection. Setting it selects every option whose value is listed and
+  deselects the rest; like `value`, it updates the form value and validity
+  and fires no events. `value` and `selectedIndex` are unchanged (#56).
+
 ### Changed
 
 - Development only, nothing in the published files: `happy-dom` and
