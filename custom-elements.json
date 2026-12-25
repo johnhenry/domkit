@@ -2083,6 +2083,11 @@
             },
             {
               "kind": "method",
+              "name": "#hashKey",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "#applySyncHash",
               "privacy": "private"
             },

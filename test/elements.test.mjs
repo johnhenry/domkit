@@ -129,6 +129,21 @@ test("attribute-cycler applies its first value and cycles on a button click (ful
   assert.equal(document.querySelector("attribute-cycler").getAttribute("value"), "dark");
 });
 
+test("drill-menu with sync-hash works on a page whose hash cannot be decoded", async () => {
+  location.hash = "#100%";
+  render(`<drill-menu sync-hash screen="a">
+    <button data-key="a">A<template><p>A screen</p></template></button>
+    <button data-key="100%">B<template><p>B screen</p></template></button>
+  </drill-menu>`);
+  const menu = document.querySelector("drill-menu");
+  assert.equal(menu.screen, "100%", "the hash as it is names a screen");
+  location.hash = "#%";
+  await tick(10);
+  assert.equal(menu.screen, null, "and one that names none closes it");
+  menu.remove();
+  location.hash = "";
+});
+
 test("drill-menu starts following location.hash when sync-hash is set after connect, and stops when removed", async () => {
   location.hash = "";
   render(`<drill-menu>
