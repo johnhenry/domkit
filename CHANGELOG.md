@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-25
+
 ### Added
 
 - `<stylable-select>`: a `values` property that reads and sets the whole
