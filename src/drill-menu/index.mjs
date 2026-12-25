@@ -250,6 +250,16 @@ export default class DrillMenu extends HTMLElement {
     this.dispatchEvent(new CustomEvent("pop", { bubbles: true, detail: { key: this.#keyOf(item), item } }));
   }
 
+  // The page's hash may be anything ("#100%"): not every one can be decoded.
+  #hashKey() {
+    const raw = location.hash.slice(1);
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }
+
   // sync-hash set or removed while connected.
   #applySyncHash() {
     this.#fromHashHistory = false;
@@ -258,7 +268,7 @@ export default class DrillMenu extends HTMLElement {
       return;
     }
     window.addEventListener("hashchange", this.#onHashChange);
-    const key = decodeURIComponent(location.hash.slice(1));
+    const key = this.#hashKey();
     const item = key ? this.#itemFor(key) : null;
     if (item && this.#hasScreen(item)) {
       this.push(key, { focus: false });
@@ -270,7 +280,7 @@ export default class DrillMenu extends HTMLElement {
   }
 
   #syncFromHash() {
-    const key = decodeURIComponent(location.hash.slice(1));
+    const key = this.#hashKey();
     const item = key ? this.#itemFor(key) : null;
     if (item && this.#hasScreen(item)) {
       this.push(key, { focus: false });

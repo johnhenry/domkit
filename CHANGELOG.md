@@ -24,6 +24,8 @@ All notable changes to this project will be documented in this file.
   the threshold or leaves the element (#51).
 - `<drill-menu>`: setting or removing `sync-hash` after the element is
   connected now takes effect.
+- `<drill-menu sync-hash>` no longer throws a `URIError` on a page whose
+  hash can't be decoded, such as `#100%`.
 - `<attribute-cycler>`: changing `storage-key` loads the value stored
   under the new key, if there is one.
 - `<gamepad-input>`: the manifest and editor data list all
